@@ -1,0 +1,9 @@
+when:
+  - event: [push, pull_request, manual]
+
+steps:
+  validate:
+    image: node:22-alpine
+    commands:
+      - node --check dist/tile-sensor-card.js
+      - node -e "JSON.parse(require('fs').readFileSync('hacs.json', 'utf8'))"
