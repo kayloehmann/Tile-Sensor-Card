@@ -7,3 +7,8 @@ steps:
     commands:
       - node --check dist/tile-sensor-card.js
       - node -e "JSON.parse(require('fs').readFileSync('hacs.json', 'utf8'))"
+
+  formatting:
+    image: node:24-bookworm-slim
+    commands:
+      - npx --yes @biomejs/biome@2.6.9 format .
