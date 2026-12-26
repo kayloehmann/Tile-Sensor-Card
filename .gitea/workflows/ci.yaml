@@ -31,7 +31,6 @@ jobs:
           args: >-
             git --redact --log-opts="--full-history --diff-merges=first-parent HEAD" .
 
-      # The pinned HACS image is linux/amd64. Mac Studio runs it through emulation.
       - name: Validate the Gitea checkout with HACS
         uses: docker://localhost/hacs-arm:79c9f2a
         env:
